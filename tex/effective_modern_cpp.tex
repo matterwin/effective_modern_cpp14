@@ -1,0 +1,629 @@
+\documentclass[10pt]{article}
+\usepackage{arydshln}
+\usepackage{graphicx}
+\usepackage{tcolorbox}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage{natbib}
+\usepackage{url}
+\usepackage{enumitem}
+
+% Bibliography section
+% \bibliographystyle{plain}
+% \bibliography{refs}
+
+% Optional: include all references
+% \nocite{*}
+
+% In-text citation
+% \cite{ref of cite}
+
+% ---- Macros ----
+\newcommand{\myhrule}[1]{%
+  \vspace{#1}%
+  \noindent\hrule
+  \vspace{#1}%
+}
+\makeatletter
+\newcommand{\bern}{%
+  \begin{enumerate}%
+  \renewcommand{\labelenumi}{\roman{enumi}.}%
+}
+\newcommand{\eern}{%
+  \end{enumerate}%
+}
+\makeatother
+\newcommand{\FlaThreeByThreeTL}[9]{%
+\left(
+\begin{array}{cc|c}
+#1 & #2 & #3\\
+#4 & #5 & #6\\
+\hline
+#7 & #8 & #9
+\end{array}
+\right)%
+}
+\tcbuselibrary{breakable}
+\newcommand{\boxedtext}[1]{%
+\begin{tcolorbox}[
+    colback=white,
+    colframe=black,
+    sharp corners,
+    boxrule=0.5pt,
+    breakable
+]%
+#1
+\end{tcolorbox}%
+}
+\newcommand{\bt}[1]{%
+\begin{tcolorbox}[
+    colback=white,
+    colframe=black,
+    sharp corners,
+    boxrule=0.5pt,
+    breakable
+]%
+#1
+\end{tcolorbox}%
+}
+\newcommand{\FlaTwoByOne}[2]{%
+\left(
+\begin{array}{c}
+#1\\
+\hline
+#2
+\end{array}
+\right)%
+}
+\newcommand{\FlaThreeByOneB}[3]{%
+\left(
+\begin{array}{c}
+#1\\
+\hline
+#2\\
+#3
+\end{array}
+\right)%
+}
+\newcommand{\FlaTwoByTwoSingleLine}[4]{%
+\left(
+\begin{array}{cc}
+#1 & #2\\
+#3 & #4
+\end{array}
+\right)%
+}
+\newcommand{\complexpm}{\boxed{\pm}}
+\newcommand{\FlaOneByTwoSingleLine}[2]{%
+\left(
+\begin{array}{cc}
+    #1 & #2
+\end{array}
+\right)%
+}
+\newcommand{\FlaTwoByOneSingleLine}[2]{%
+\left(
+\begin{array}{cc}
+#1\\
+#2
+\end{array}
+\right)%
+}
+\newcommand{\FlaThreeByThreeBR}[9]{%
+\left(
+\begin{array}{c|cc}
+#1 & #2 & #3 \\ \hline
+#4 & #5 & #6 \\
+#7 & #8 & #9
+\end{array}
+\right)%
+}
+\newcommand{\FlaTwoByTwo}[4]{%
+\left(
+\begin{array}{c|c}
+#1 & #2 \\
+\hline
+#3 & #4
+\end{array}
+\right)
+}
+\newcommand{\FlaOneByThreeR}[3]{%
+\left(
+\begin{array}{c|cc}
+#1 & #2 & #3
+\end{array}
+\right)%
+}
+\newcommand{\FlaOneByTwo}[2]{%
+\left(
+\begin{array}{c|c}
+#1 & #2
+\end{array}
+\right)%
+}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\pbreak}{\vspace{30pt}}
+\newcommand{\ud}[1]{\underline{#1}}
+\newcommand{\ital}[1]{\textit{#1}}
+\newcommand{\fb}[1]{\fbox{#1}}
+\newcommand{\vocab}[1]{\fbox{\textbf{\textit{#1}}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mb}{\mathbf}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\mdef}{\overset{\mathrm{def}}{=}}
+\newcommand{\h}[1]{\textbf{\fbox{#1}}}
+\newcommand{\real}{\mathbb{R}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Null}{\mathcal{N}}
+\newcommand{\amp}{&}
+\newcommand{\tpose}{^{\top}}
+\newcommand{\ident}[1][]{\mathbf{I}_{#1}}
+\newcommand{\defeq}{\overset{\cdot}{=}}
+\newcommand{\sbsi}[4]{%
+	\begin{center}
+   		\begin{minipage}{0.5\textwidth}
+      			\centering
+      			\includegraphics[width=#2\textwidth]{#1}
+    		\end{minipage}%
+    		\begin{minipage}{0.5\textwidth}
+      			\centering
+      			\includegraphics[width=#4\textwidth]{#3}
+		\end{minipage}
+ 	\end{center}
+}
+\newcommand{\ci}[2]{%
+  \begin{center}
+	\includegraphics[width=#2\textwidth]{#1}
+  \end{center}
+}
+\newcommand{\cii}[4]{%
+  \begin{center}
+    \includegraphics[width=#2\textwidth]{#1}\hfill
+    \includegraphics[width=#4\textwidth]{#3}
+  \end{center}
+}
+\newcommand{\newbp}{%
+  \newpage
+  \mbox{}
+  \newpage
+}
+\newcommand{\formbox}[1]{%
+  \begin{center}
+    \fbox{\parbox{0.95\linewidth}{\[
+      #1
+    \]}}
+  \end{center}
+}
+\newcommand{\euler}{\mathrm{e}}
+\newcommand{\expect}{\mathbb{E}}
+\newcommand{\bi}{\begin{itemize}}
+\newcommand{\ei}{\end{itemize}}
+\newcommand{\be}{\begin{enumerate}}
+\newcommand{\ee}{\end{enumerate}}
+\newcommand{\al}[1]{\ensuremath{\begin{aligned}#1\end{aligned}}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\rightarrowname}[1]{\ensuremath{\xrightarrow{\text{#1}}}}
+\newcommand{\leftarrowname}[1]{\ensuremath{\xleftarrow{\text{#1}}}}
+\newcommand{\lt}{<}
+\newcommand{\gt}{>}
+\setlength{\parindent}{0pt}
+\newcommand{\tab}{\hspace*{2em}}
+\newcommand{\pause}{}
+% ------------------------------
+\DeclareMathSizes{10}{13}{8}{8}
+
+% optionally:
+% \setcounter{secnumdepth}{0} % removes section numbers
+\renewcommand{\arraystretch}{1.5}
+% \DeclareMathSizes{<text size>}{<math size>}{<script size>}{<scriptscript size>}
+
+\title{Efffect Cpp Notes}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\newpage
+\section{Deducing Types}
+\subsection{Item 1: Understand template type deduction}
+Here is a function template:
+
+\begin{verbatim}
+template<typename T>
+void f(ParamType param);
+\end{verbatim}
+
+A call can look like this:
+
+\begin{verbatim}
+f(expr);	// call f with some expression
+\end{verbatim}
+
+\pbreak
+
+During compliation, compilers use \verb|expr| to deduce \textbf{two} types:\\
+- one for \verb|T|\\ 
+- one for \verb|ParamType|
+
+\pbreak 
+
+These types are frequently different:\\ 
+- \verb|ParamType| often contains adornments, e.g., \verb|const| or reference qualifiers.
+
+\pbreak
+
+Example:
+
+\begin{verbatim}
+template<typename T>
+void f(const T& param);	// ParamType is const T&
+\end{verbatim}
+
+and we have this call,
+
+\begin{verbatim}
+int x = 0;
+f(x);					// call f with an int
+\end{verbatim}
+
+\pbreak 
+
+\verb|T| is deduced to be \verb|int|, but \verb|ParamType| is deduced to be \verb|const int&|.
+
+\pbreak 
+\pbreak
+
+The \textbf{type deduced} for \verb|T| is \textbf{dependent} not just on the \textbf{type} or \verb|expr| (like \verb|int| above ex), but also on the \textbf{form} of \verb|ParamType|:
+
+\begin{verbatim}
+T        // pass by value
+T&       // lvalue reference
+const T& // const lvalue reference
+T&&      // forwarding/universal reference
+const T* // pointer to const
+T*       // pointer
+\end{verbatim}
+
+\pbreak
+
+Recall:
+\textbf{Lvalue:} An object that has a persistent identity (a memory location) and can appear on the left side of an assignment.
+Example: \verb|x| in \verb|int x = 5;|.\\
+
+\textbf{Rvalue:} A temporary value with no persistent identity.
+Example: \verb|5| or \verb|x + 2|.
+
+\pbreak
+
+In this book, we go over \textbf{3 cases}:
+
+\begin{itemize}
+\item \verb|ParamType| is a \textbf{pointer} or \textbf{reference type}, but \textbf{not} a \textbf{universal reference}\\ 
+
+(\textbf{Universal references} are described in \textbf{Item 24}.\\ 
+At this point, all you need to know is that
+they exist and that they’re \textbf{not the same} as \textbf{lvalue references} or \textbf{rvalue references}.)\\ 
+
+\item \verb|ParamType| is a \textbf{universal reference}
+\item \verb|ParamType| is \textbf{neither} a \textbf{pointer} nor a \textbf{reference}.
+\end{itemize}
+
+\pbreak 
+
+We therefore have \textbf{3 type deduction} scenarios to examine. \\ 
+Each will be based on our general form for templates and calls to it:
+
+\begin{verbatim}
+template<typename T>
+void f(ParamType param);
+
+f(expr);					// deduce T and ParamType from expr
+\end{verbatim}
+
+\newpage 
+\subsubsection{Case 1: ParamType is a Reference or Pointer, but not a Universal
+Reference}
+
+The simplest situation is when \verb|ParamType| is a \textbf{reference type} or a \textbf{pointer type}, but \textbf{not} a \textbf{universal reference}.\\ 
+
+In that case, \textbf{type deduction} works like this:
+
+\begin{enumerate}
+	\item If \verb|expr's| type is a \textbf{reference}, \textbf{\underline{ignore}} the \textbf{reference} part.\\ 
+
+	Recall: 
+	\begin{verbatim}
+int x = 10;
+int& r = x;   // r is a reference to x
+	\end{verbatim}
+
+\item Then pattern-match \verb|expr's| type against \verb|ParamType| to determine T.
+\end{enumerate}
+
+\pbreak 
+
+For example, if this is our template, 
+
+\begin{verbatim}
+template<typename T>
+void f(T& param);			// param is a reference
+\end{verbatim}
+
+and we have these variable declarations,
+
+\begin{verbatim}
+int x = 27;					// x is an int
+const inst cx = x;			// cx is a const int
+const int& rx = x;			// rx is a reference to x as a const int
+\end{verbatim}
+
+the \textbf{deduced types} for \verb|param| and \verb|T| in various calls are as follows:
+
+\begin{verbatim}
+f(x);						// T is int,
+							// param's type is int&
+
+f(cx);						// T is const int,
+							// param's type is const int&
+
+f(rx);						// T is const int
+							// param's type is const int&
+\end{verbatim}
+
+\pbreak 
+
+In the \textbf{second} and \textbf{third} calls, notice that b/c \verb|cx| and \verb|rx| designate \textbf{const} values, \verb|T| is deduced to be \textbf{const int}, thus yielding a \textbf{parameter type} of \textbf{const int\&}.\\ 
+
+That's important to callers. \\ 
+When they pass a \textbf{const} object to a \textbf{reference parameter}, they expect that object to remain unmodifiable, i.e. for the \textbf{parameter} to be a \textbf{reference-to-const}.
+
+\pbreak 
+
+In the \textbf{third example}, note that even though \verb|rx's| type is a \textbf{reference}, \verb|T| is deduced to be a \textbf{non-reference}.\\ 
+That's b/c \textbf{rx's} reference-ness is \textbf{\underline{ignored}} during \textbf{type deduction}.
+
+\pbreak 
+
+These examples all show \textbf{lvalue reference parameters}, but \textbf{type deduction} works exactly the same way for \textbf{rvalue reference parameters}, but that restriction has nothing to do with \textbf{type deduction}.
+
+\newpage 
+Quick sidestep:
+\section*{Lvalue vs Rvalue Parameters in C++}
+
+\subsection*{1. Lvalue reference (\texttt{T\&})}
+An lvalue reference can only bind to named objects (lvalues).
+
+\begin{verbatim}
+void f(int& x) {
+    x = 100;
+}
+
+int main() {
+    int a = 10;
+
+    f(a);   // OK: lvalue
+
+    f(5);   // Error: rvalue cannot bind to int&
+}
+\end{verbatim}
+
+\textbf{Meaning:} \texttt{int\&} accepts only lvalues.
+
+---
+
+\subsection*{2. Rvalue reference (\texttt{T\&\&})}
+An rvalue reference binds only to temporary values (rvalues).
+
+\begin{verbatim}
+void f(int&& x) {
+    x = 200;
+}
+
+int main() {
+    f(5);      // OK: rvalue
+
+    int a = 10;
+    f(a);      // Error: lvalue cannot bind to int&&
+}
+\end{verbatim}
+
+\textbf{Meaning:} \texttt{int\&\&} accepts only rvalues.
+
+---
+
+\subsection*{3. Summary}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Parameter type} & \textbf{Accepts} & \textbf{Example call} \\
+\hline
+\texttt{int\&}  & lvalues only & \texttt{f(a)} \\
+\texttt{int\&\&} & rvalues only & \texttt{f(5)} \\
+\hline
+\end{tabular}
+\end{center}
+
+---
+
+\subsection*{4. Key intuition}
+\begin{itemize}
+\item Lvalue = named object (stable, has identity)
+\item Rvalue = temporary value
+\end{itemize}
+
+The \& in int\&\& is not the address-of operator.\\ 
+
+int\&\& does not mean “take address of temp.\\ 
+
+It means: bind this name to a temporary object so it can be used and possibly moved from.\\ 
+
+This becomes important later on for \textbf{std::move} and \textbf{perfect forwarding.}
+
+\newpage 
+\subsubsection{Case 2: ParamType is a Universal Reference}
+Things are less obvious for \textbf{templates} taking \textbf{universal refernce parameters}.\\ 
+
+Such \textbf{parameters} are declared like \textbf{rvalue references} (i.e., in a function template taking a type parameter T, a \textbf{universal reference's} declared type is T\&\&), but they behave differently when \textbf{lvalue arguments} are passed in.\\ 
+
+The complete story is in \textbf{Item 24} but here is the headline:
+
+\begin{itemize}
+\item If \textbf{expr} is an \textbf{lvalue}, \underline{both} \verb|T| and \verb|ParamType| are deduced to be \textbf{lvalue references}.\\ 
+
+	That's doubly unusual.\\ 
+	First, it's the only situation in \textbf{template type deduction} where \verb|T| is deduced to be a \textbf{reference}.\\ 
+
+Second, although \verb|ParamType| is declared using the syntax for an \textbf{rvalue reference}, it's \textbf{deduced type} is an \textbf{lvalue reference}.
+
+\item If \textbf{expr} is an \textbf{rvalue}, the "normal" (i.e. Case 1) rules apply.
+\end{itemize}
+
+\pbreak 
+
+So, note: 
+C++ simplifies references like this:
+
+\& \& $\rightarrow$ \&\\
+\& \&\& $\rightarrow$ \&\\
+\&\& \& $\rightarrow$ \&\\
+\&\& \&\& $\rightarrow$ \&\&\\
+
+So lvalues “win”.\\ 
+
+Important condition\\
+It is ONLY a universal/forwarding reference if:
+\begin{itemize}
+	\item written as T\&\&
+	\item inside a template
+	\item T is being deduced
+\end{itemize}
+
+\pbreak
+
+For example:
+
+\begin{verbatim}
+template<typename T>
+void f(T&& param);			// param is now a universal reference
+
+int x = 27;					// as before
+const int cx = x;			// as before
+const int& rx = x;			// as before
+
+f(x);						// x is lvalue, so T is int&
+							// param's type is also int&
+
+f(rx);						// rx is lvalue, so T is const int&,
+							// param's type is also const int&
+
+f(27);						// 27 is rvalue, so T is int
+							// param's type is therefore int&&
+\end{verbatim}
+
+\pbreak
+\textbf{Item 24} explains exactly why these examples play out the way they do. \\ 
+
+The key point is that the \textbf{type deduction} rules for \textbf{universal reference parameters} are different from those for parameters that are \textbf{lvalues references} or \textbf{rvalue references}.\\ 
+
+In, particular when \textbf{universal references} are in use, \textbf{type deduction} distinguishes btw \textbf{lvalue arguments} and \textbf{rvalue arguments}. \\ 
+
+That \textbf{\underline{never happens}} for \textbf{non-universal references}.
+
+\newpage 
+\subsubsection{Case 3: ParamType is Neither a Pointer nor a Reference}
+When \verb|ParamType| is neither a \textbf{pointer} nor a \textbf{reference}, we’re dealing with \textbf{\vocab{pass-by-value}}:
+
+\begin{verbatim}
+template<typename T>
+void f(T param);				// param is now passed by value
+\end{verbatim}
+
+That means that \textbf{param} will be a \textbf{copy} of whatever is passed in --- a completely \textbf{new object}.
+
+\pbreak
+
+The fact that \textbf{param} will be a \textbf{new object} motivates the rules that govern how \verb|T| is deduced from \verb|expr|:
+
+\begin{enumerate}
+	\item As before, if \textbf{expr's} type is a \textbf{reference}, \textbf{ignore} the \textbf{reference} part.
+	\item If, after ignoreing \textbf{expr's} reference-ness, \textbf{expr} is \textbf{const}, \textbf{ignore} that, too.\\ 
+
+		If it's \textbf{volatile}, also \textbf{ignore} that.\\ 
+		(\textbf{volative} objects are uncommon, but generally used only for implementing device drivers.)
+\end{enumerate}
+
+\pbreak 
+
+Hence:
+
+\begin{verbatim}
+int x = 27;						// as before
+const int cx = x;				// as before
+const int& rx = x;				// as before
+
+f(x);							// T's and param's types are both int
+
+f(cx);							// T's and param's types are again both int
+
+f(rx);							// T's and param's types are still both int
+\end{verbatim}
+
+\pbreak 
+
+Note that even tho \textbf{cx} and \textbf{rx} represent \textbf{const} values, \textbf{param} isn't \textbf{const}.\\ 
+That makes sense. \\ 
+
+\textbf{param} is an object that's completely \textbf{independent} of cx and rx --- a \textbf{copy} of cx or rx.\\ 
+
+The fact that cx and rx \textbf{can't be modified} says nothing about whether the \textbf{param} can be.\\ 
+
+That's why \textbf{expr's} \verb|const|ness (and \verb|volatile|ness, if any) is \textbf{ignored} when deducing a type for \textbf{param}: just b/c \textbf{expr} \underline{can't} be \textbf{modified} doesn't mean that a \textbf{copy} of it can't be.
+
+\pbreak 
+
+It's important to recognize that \textbf{const} (and \textbf{volatile}) is \textbf{ignored} only for \textbf{by-value} parameters.\\ 
+
+As we've seen, for \textbf{parameters} that are \textbf{references-to} or \textbf{pointers-to} \verb|const|, the \verb|const|ness of \textbf{expr} is \textbf{preserved} during type deduction.\\ 
+
+But consider the case where \textbf{expr} is a \textbf{const pointer} to a \textbf{const object}, and \textbf{expr} is passed to a \textbf{by-value} param:
+
+\begin{verbatim}
+template<typename T>
+void f(T param);				// param is still passed by value
+
+const char* const ptr =			// ptr is const pointer to const object
+	"Fun with pointers";
+
+f(ptr);							// pass arg of type const char * const
+\end{verbatim}
+
+\pbreak 
+
+Here, the \textbf{const} to the \textbf{right} of the asterisk declares \textbf{ptr} to be \textbf{const: ptr} can't made to point to a diff location, nor can it be set to null.\\ 
+
+(The \textbf{const} to the \textbf{left} of the asterisk says that what \textbf{ptr} points to --- the character string --- is \textbf{const}, hence can't be \textbf{modified})\\ 
+
+\pbreak 
+
+When \textbf{ptr} is passed to \verb|f|, the bits making up the pointer are copied into \textbf{param}.\\ 
+As such, the \textbf{pointer itself (ptr)} \textit{will by \textbf{passed by value}.}\\ 
+
+In accord with the type deduction rule for \textbf{param} will be \textbf{const char*}, i.e., a modifiable pointer to a const character string.\\ 
+
+The \verb|const|ness of what \textbf{ptr} points to is preserved during type deduction, but the \verb|const|ness of \textbf{ptr} itself is ignored when copying it to create the new pointer, \textbf{param}.
+
+\newpage 
+
+\subsubsection{Array Arguments}
+
+\end{document}
+
+
